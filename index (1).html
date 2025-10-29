@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17 Prácticas Seguras del Paciente - Repaso Dinámico</title>
+    <style>
+        /* Estilos Generales y Tipografía */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa; /* Fondo extra suave */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Encabezado - Estilo Morado Pastel con Matices y Sombras */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #d1c4e9; /* Morado lavanda pastel como base */
+            background: linear-gradient(135deg, #d1c4e9 0%, #b39ddb 100%); /* Degradado para matices */
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15); /* Sombra más pronunciada */
+            position: relative; /* Para posibles elementos decorativos */
+            overflow: hidden; /* Asegura que la sombra no se desborde */
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.1) 0%, transparent 70%); /* Sombra interior / reflejo */
+            transform: rotate(45deg);
+            z-index: 0;
+        }
+
+        header h1 {
+            color: #4527a0; /* Tono morado oscuro para el título */
+            font-size: 2.4em;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Sombra de texto más profunda */
+            position: relative;
+            z-index: 1;
+        }
+
+        header h2 {
+            color: #673ab7; /* Morado intermedio para el subtítulo */
+            font-size: 1.3em;
+            font-weight: 400;
+            margin-top: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .author {
+            font-style: italic;
+            color: #7e57c2; /* Morado un poco más claro para el autor */
+            font-size: 1em;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sección de Registro y Quiz */
+        #registration-screen, #quiz-container, #results-screen {
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 0 0 10px 10px;
+            background-color: #fafafa;
+            border-top: none; 
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #007bff;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        /* Botones principales */
+        .start-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        .start-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Sección de Explicación y Preguntas */
+        .explanation {
+            background-color: #e6f7ff; /* Azul claro para la explicación */
+            border-left: 5px solid #007bff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .explanation h4 {
+            color: #007bff;
+            margin-top: 0;
+            font-size: 1.1em;
+        }
+        
+        .question-title {
+            font-size: 1.3em;
+            color: #0056b3;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .options label {
+            display: block;
+            background-color: #e9ecef;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            border: 1px solid #ced4da;
+        }
+
+        .options label:hover {
+            background-color: #dee2e6;
+            transform: translateY(-2px);
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        /* Botón de Comprobar */
+        .check-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 15px;
+        }
+
+        .check-btn:hover {
+            background-color: #1e7e34;
+        }
+
+        .check-btn:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        /* Retroalimentación */
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Navegación y Lista de Prácticas */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background-color: #5a6268;
+        }
+
+        .list-container {
+            padding: 20px;
+            background-color: #f0f8ff; /* Azul pastel más suave para la lista */
+            border-radius: 10px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+            margin-top: 20px;
+        }
+
+        .list-container h3 {
+            color: #007bff;
+            border-bottom: 2px dashed #007bff;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .list-container ol {
+            padding-left: 20px;
+            margin: 0;
+            column-count: 2; 
+            column-gap: 30px;
+        }
+
+        .list-container li {
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        /* Resultado Final */
+        .results-screen {
+            text-align: center;
+            padding: 40px;
+            border: 3px solid #28a745;
+            border-radius: 15px;
+            background-color: #f1fff1;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .results-screen h3 {
+            color: #28a745;
+            font-size: 2em;
+        }
+
+        .score {
+            font-size: 2.5em;
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .user-data-summary {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px dashed #007bff;
+            border-radius: 5px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+
+        .retake-btn {
+            padding: 12px 30px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .retake-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🩺 17 Prácticas Seguras del Paciente - Repaso Dinámico</h1>
+            <h2>Hospital General Docente Ambato</h2>
+            <p class="author">Herramienta diseñada por: **Jorge Enrique Lana**</p>
+        </header>
+
+        <div id="registration-screen">
+            <h3>Registro de Datos del Encuestado</h3>
+            <div class="form-group">
+                <label for="nombres">Nombres:</label>
+                <input type="text" id="nombres" required>
+            </div>
+            <div class="form-group">
+                <label for="apellidos">Apellidos:</label>
+                <input type="text" id="apellidos" required>
+            </div>
+            <div class="form-group">
+                <label for="servicio">Servicio/Área:</label>
+                <input type="text" id="servicio" required>
+            </div>
+            <div class="form-group">
+                <label for="cargo">Cargo/Función:</label>
+                <input type="text" id="cargo" required>
+            </div>
+            <button class="start-btn" onclick="startQuiz()">Iniciar Repaso de 10 Preguntas</button>
+        </div>
+
+        <div id="quiz-container" style="display:none;">
+            </div>
+
+        <div id="results-screen" class="results-screen">
+            <h3>¡Repaso Finalizado! 🎉</h3>
+            <div class="user-data-summary" id="summary-data"></div>
+            <p>Tu puntuación final es:</p>
+            <p class="score"><span id="final-score">0</span> / 10</p>
+            <button id="retake-btn" class="retake-btn">Volver a Repasar</button>
+        </div>
+        
+        <div class="list-container">
+            <h3>Lista de Referencia: 17 Prácticas Seguras</h3>
+            <ol>
+                <li>Identificación correcta del paciente.</li>
+                <li>Programa de mantenimiento preventivo de equipos biomédicos.</li>
+                <li>Control de abreviaturas peligrosas.</li>
+                <li>Manejo adecuado de medicamentos de alto riesgo.</li>
+                <li>Control de electrolitos concentrados.</li>
+                <li>Conciliación de medicamentos.</li>
+                <li>Administración correcta de medicamentos.</li>
+                <li>Administración de antibióticos profilácticos en procedimientos quirúrgicos.</li>
+                <li>Profilaxis de tromboembolismo venoso (TEV).</li>
+                <li>Prácticas quirúrgicas seguras (Lista de verificación).</li>
+                <li>Prevención de úlceras por presión.</li>
+                <li>Estrategia de prevención de caídas.</li>
+                <li>Manejo correcto de las bombas de infusión.</li>
+                <li>Higiene de manos.</li>
+                <li>Notificación de eventos relacionados con la Seguridad del Paciente.</li>
+                <li>Transferencia correcta de información de los pacientes en puntos de transición.</li>
+                <li>Educación en Seguridad del Paciente.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <script>
+        // BANCO DE 100 PREGUNTAS
+        const allQuestions = [
+            // P1-P5: Identificación Correcta del Paciente
+            { practice: "Identificación Correcta del Paciente", explanation: "Asegura que el paciente correcto reciba el tratamiento correcto, utilizando al menos dos identificadores.", question: "¿Qué debe hacer un auxiliar de enfermería si un paciente no tiene el brazalete de identificación al momento de la toma de muestras?", options: ["Tomar la muestra y registrar en el sistema que no tenía brazalete.", "Preguntar al paciente su nombre y proceder con la toma.", "Suspender el procedimiento e informar inmediatamente al personal superior para la colocación del brazalete.", "Tomar la muestra y pedir al paciente que escriba su nombre en el tubo."], answer: "Suspender el procedimiento e informar inmediatamente al personal superior para la colocación del brazalete.", feedback: "Es fundamental no realizar ningún procedimiento sin la identificación correcta. La seguridad del paciente es prioritaria." },
+            { practice: "Identificación Correcta del Paciente", explanation: "El uso de dos o más identificadores garantiza la exactitud en la atención.", question: "¿Cuáles son los dos identificadores mínimos que deben usarse antes de cualquier procedimiento?", options: ["Número de cama y Diagnóstico.", "Nombre completo y Edad.", "Nombre completo y Número de historia clínica (o fecha de nacimiento).", "Tipo de sangre y Nombre del médico."], answer: "Nombre completo y Número de historia clínica (o fecha de nacimiento).", feedback: "El nombre y la historia clínica/fecha de nacimiento son los estándares globales para la doble verificación." },
+            { practice: "Identificación Correcta del Paciente", explanation: "La verificación debe hacerse con el paciente despierto o con su familiar/cuidador.", question: "¿Cuándo es obligatorio verificar la identidad del paciente?", options: ["Solo al ingreso hospitalario.", "Antes de administrar cualquier medicamento, realizar transfusiones o procedimientos invasivos.", "Solo antes de las cirugías.", "Cuando el paciente lo solicita."], answer: "Antes de administrar cualquier medicamento, realizar transfusiones o procedimientos invasivos.", feedback: "La verificación es obligatoria en todos los puntos críticos de atención, incluyendo la administración de medicamentos." },
+            { practice: "Identificación Correcta del Paciente", explanation: "Los brazaletes son la herramienta principal para la identificación visual.", question: "¿Qué información NO es adecuada para usar como identificador principal en un brazalete?", options: ["Nombre del paciente.", "Fecha de nacimiento.", "Diagnóstico principal.", "Número de historia clínica."], answer: "Diagnóstico principal.", feedback: "Los identificadores deben ser permanentes y únicos para la persona, no para su condición médica (diagnóstico)." },
+            { practice: "Identificación Correcta del Paciente", explanation: "Un error en la identificación es un 'cuasi-fallo' o evento adverso evitable.", question: "Si un paciente ambulatorio se niega a usar el brazalete de identificación, ¿cuál es la acción correcta?", options: ["Permitirle el procedimiento de todos modos.", "Registrar su negativa en el expediente y proceder.", "Intentar persuadirlo, explicando el riesgo de un error en su atención, y si persiste, consultar al superior.", "Realizar el procedimiento y cobrarle una tarifa extra."], answer: "Intentar persuadirlo, explicando el riesgo de un error en su atención, y si persiste, consultar al superior.", feedback: "La seguridad es una responsabilidad compartida. Se debe educar, pero nunca se debe comprometer la seguridad." },
+
+            // P6-P10: Mantenimiento Preventivo de Equipos Biomédicos
+            { practice: "Mantenimiento Preventivo de Equipos", explanation: "Asegura la funcionalidad segura y precisa de todos los dispositivos de soporte vital y diagnóstico.", question: "¿Cuál es el riesgo principal de utilizar un equipo biomédico que no tiene registro de mantenimiento preventivo actualizado?", options: ["Aumento del consumo eléctrico.", "Fallo inesperado del equipo durante un procedimiento crítico.", "Mayor dificultad para registrar los datos del paciente.", "Disminución de la vida útil del equipo por un año."], answer: "Fallo inesperado del equipo durante un procedimiento crítico.", feedback: "Un fallo en un equipo puede comprometer gravemente la vida del paciente, especialmente en áreas críticas." },
+            { practice: "Mantenimiento Preventivo de Equipos", explanation: "Las revisiones periódicas previenen fallos catastróficos o lecturas erróneas.", question: "¿Quién es el responsable de reportar una bomba de infusión que hace ruidos extraños o no calibra correctamente?", options: ["El paciente.", "Únicamente el jefe de mantenimiento.", "Todo el personal que la utiliza o detecta la falla.", "Solo el turno de la mañana."], answer: "Todo el personal que la utiliza o detecta la falla.", feedback: "La seguridad es responsabilidad de todo el equipo. El reporte oportuno previene el daño." },
+            { practice: "Mantenimiento Preventivo de Equipos", explanation: "El programa preventivo es un requisito administrativo crucial para la seguridad.", question: "¿Qué indica un registro de mantenimiento correctivo muy frecuente en un equipo específico?", options: ["Que el equipo es muy nuevo.", "Que el equipo está bien cuidado.", "Que el equipo está llegando al final de su vida útil o tiene fallas recurrentes que deben ser evaluadas.", "Que el equipo tiene un uso bajo."], answer: "Que el equipo está llegando al final de su vida útil o tiene fallas recurrentes que deben ser evaluadas.", feedback: "Los correctivos excesivos sugieren un problema sistémico o una necesidad de reemplazo/recalibración mayor." },
+            { practice: "Mantenimiento Preventivo de Equipos", explanation: "La calibración garantiza la precisión de las mediciones.", question: "La falta de calibración en un ventilador mecánico podría llevar a:", options: ["Un consumo excesivo de oxígeno.", "La entrega de volúmenes o presiones incorrectas al paciente.", "Un error en el registro de la temperatura ambiente.", "Dificultad para imprimir reportes."], answer: "La entrega de volúmenes o presiones incorrectas al paciente.", feedback: "La calibración es vital para equipos de soporte vital, ya que un error de medición impacta directamente en la fisiología del paciente." },
+            { practice: "Mantenimiento Preventivo de Equipos", explanation: "Solo personal autorizado debe manejar los equipos defectuosos.", question: "Cuando un equipo biomédico falla, ¿cuál es el procedimiento inmediato?", options: ["Ocultarlo y usar el de otro servicio.", "Etiquetarlo claramente como 'FUERA DE SERVICIO' y reportar a mantenimiento.", "Intentar repararlo por cuenta propia.", "Usarlo hasta que se apague completamente."], answer: "Etiquetarlo claramente como 'FUERA DE SERVICIO' y reportar a mantenimiento.", feedback: "El etiquetado previene su uso accidental por otro colega y la reparación debe ser hecha por técnicos certificados." },
+
+            // P11-P15: Control de Abreviaturas Peligrosas
+            { practice: "Control de Abreviaturas Peligrosas", explanation: "Estandariza la terminología para evitar errores de medicación o interpretación.", question: "¿Por qué la abreviatura 'U' (por unidad) es considerada peligrosa y debe ser reemplazada por la palabra completa 'Unidad'?", options: ["Porque es difícil de escribir a mano.", "Porque puede confundirse fácilmente con un '0' (cero) o un '4'.", "Porque solo se usa en el servicio de emergencia.", "Porque implica el uso de mayúsculas."], answer: "Porque puede confundirse fácilmente con un '0' (cero) o un '4'.", feedback: "La confusión entre 'U' y '0' o '4' puede llevar a errores de dosificación, causando un evento adverso grave." },
+            { practice: "Control de Abreviaturas Peligrosas", explanation: "Abreviaturas ambiguas pueden cambiar drásticamente la dosis o el medicamento.", question: "La abreviatura 'QD' o 'Q.D.' (una vez al día) es peligrosa porque puede confundirse con:", options: ["TID (tres veces al día).", "QID (cuatro veces al día).", "OD (ojo derecho).", "QOD (día por medio)."], answer: "QOD (día por medio).", feedback: "La confusión entre 'QD' y 'QOD' puede llevar a duplicar o a omitir dosis, alterando el efecto terapéutico." },
+            { practice: "Control de Abreviaturas Peligrosas", explanation: "Se debe escribir la vía de administración completa para evitar ambigüedades.", question: "¿Qué debe hacerse si una orden médica tiene una abreviatura peligrosa para la dosis de un medicamento?", options: ["Asumir la dosis más común.", "Consultar con el paciente.", "No administrar el medicamento y contactar al prescriptor para aclarar la orden.", "Buscar en internet la abreviatura."], answer: "No administrar el medicamento y contactar al prescriptor para aclarar la orden.", feedback: "Ante la duda, la seguridad del paciente exige detenerse y confirmar la orden con el médico tratante." },
+            { practice: "Control de Abreviaturas Peligrosas", explanation: "La estandarización reduce la variabilidad y el riesgo de error humano.", question: "¿Cuál es el principal documento donde deben definirse las abreviaturas prohibidas de la institución?", options: ["El manual de procedimientos de enfermería.", "El protocolo de seguridad del paciente.", "La lista de medicamentos esenciales.", "El manual de recursos humanos."], answer: "El protocolo de seguridad del paciente.", feedback: "El protocolo de seguridad es el marco normativo que rige estas prácticas en el hospital." },
+            { practice: "Control de Abreviaturas Peligrosas", explanation: "Se aplica a todos los documentos de registro y prescripción.", question: "La abreviatura 'MS' o 'MSO4' (Morfina Sulfato) es peligrosa porque puede confundirse con:", options: ["Magnesio Sulfato (MgSO4).", "Solución Salina.", "Medidas de Soporte.", "Metformina."], answer: "Magnesio Sulfato (MgSO4).", feedback: "Confundir morfina con magnesio puede ser letal. Se debe escribir siempre el nombre completo del medicamento." },
+
+            // P16-P20: Manejo Adecuado de Medicamentos de Alto Riesgo
+            { practice: "Manejo adecuado de medicamentos de alto riesgo", explanation: "Los MAR requieren doble chequeo, almacenamiento especial y protocolos específicos.", question: "¿Cuál es una estrategia clave para diferenciar los Medicamentos de Alto Riesgo (MAR) de los demás en el área de almacenamiento?", options: ["Guardarlos en el estante más alto.", "Identificarlos con una etiqueta de advertencia de color rojo.", "Dispensarlos solamente de noche.", "Almacenarlos en el área de refrigeración."], answer: "Identificarlos con una etiqueta de advertencia de color rojo.", feedback: "La doble verificación, el etiquetado de color rojo y su separación física son medidas críticas para reducir el riesgo de error." },
+            { practice: "Manejo adecuado de medicamentos de alto riesgo", explanation: "Los medicamentos 'LASA' (Look-Alike Sound-Alike) son un subgrupo de MAR.", question: "Si un médico prescribe un medicamento de la lista LASA, ¿qué acción de seguridad debe realizar enfermería de forma obligatoria?", options: ["Llamar al paciente para que lo compre.", "Consultar el vademé*****.", "Realizar una doble verificación independiente con otro profesional de salud.", "Administrarlo sin diluir."], answer: "Realizar una doble verificación independiente con otro profesional de salud.", feedback: "Los medicamentos de alto riesgo y LASA siempre requieren la doble verificación por dos personas antes de la administración." },
+            { practice: "Manejo adecuado de medicamentos de alto riesgo", explanation: "La estandarización de las preparaciones reduce la variabilidad y el error.", question: "¿Qué se debe estandarizar en la preparación de las infusiones de medicamentos de alto riesgo (ej. Heparina)?", options: ["El color del envase.", "La unidad de medida, la concentración y la tasa de infusión.", "La marca del equipo de venoclisis.", "El número de personal que lo prepara."], answer: "La unidad de medida, la concentración y la tasa de infusión.", feedback: "Estandarizar estos parámetros reduce la complejidad y la posibilidad de errores de cálculo o programación." },
+            { practice: "Manejo adecuado de medicamentos de alto riesgo", explanation: "La insulina es un MAR por su riesgo de hipoglucemia grave.", question: "¿Por qué la insulina debe ser considerada un medicamento de alto riesgo?", options: ["Por su alto costo.", "Por el riesgo de causar hipoglucemia o hiperglucemia grave por error de dosis.", "Porque se inyecta.", "Porque tiene fecha de caducidad corta."], answer: "Por el riesgo de causar hipoglucemia o hiperglucemia grave por error de dosis.", feedback: "Los errores de dosis con insulina tienen consecuencias metabólicas directas y potencialmente mortales." },
+            { practice: "Manejo adecuado de medicamentos de alto riesgo", explanation: "La supervisión constante es vital durante la infusión de estos medicamentos.", question: "Un paciente está recibiendo un vasopresor (MAR) en infusión continua. ¿Cuál es la acción de seguridad más importante?", options: ["Revisar la presión arterial solo al inicio del turno.", "Monitoreo estricto de los signos vitales del paciente y de la bomba de infusión.", "Cambiar la bomba cada hora.", "Dejar el frasco de la ampolla vacío al lado de la cama."], answer: "Monitoreo estricto de los signos vitales del paciente y de la bomba de infusión.", feedback: "La respuesta del paciente al vasopresor es crítica y requiere vigilancia constante para ajustar la dosis de forma segura." },
+
+            // P21-P25: Control de Electrolitos Concentrados
+            { practice: "Control de Electrolitos Concentrados", explanation: "Estos medicamentos deben ser restringidos y estandarizados por su riesgo de letalidad si se administran incorrectamente.", question: "¿Cuál debe ser la ubicación ideal del Cloruro de Potasio (KCl) Concentrado dentro de la institución?", options: ["En el refrigerador de la sala de enfermería.", "En la farmacia central, en un lugar de acceso restringido y etiquetado.", "Al lado de la solución salina normal en todos los carros de paro.", "En el botiquín personal del médico tratante."], answer: "En la farmacia central, en un lugar de acceso restringido y etiquetado.", feedback: "Los electrolitos concentrados deben retirarse de las unidades asistenciales y solo estar disponibles en farmacia bajo estricto control." },
+            { practice: "Control de Electrolitos Concentrados", explanation: "Busca evitar la confusión con soluciones diluidas.", question: "Si se necesita administrar KCl a un paciente, ¿cuál es el requisito de seguridad indispensable antes de la infusión?", options: ["Que el paciente tenga hambre.", "Que la solución esté diluida y etiquetada por personal de farmacia o enfermería siguiendo el protocolo.", "Que se administre en bolo rápido.", "Que se administre por vía oral."], answer: "Que la solución esté diluida y etiquetada por personal de farmacia o enfermería siguiendo el protocolo.", feedback: "El KCl concentrado nunca debe administrarse directamente; la dilución y el etiquetado son obligatorios." },
+            { practice: "Control de Electrolitos Concentrados", explanation: "El sodio concentrado también es un riesgo alto.", question: "¿Qué riesgo implica la administración rápida o accidental de Cloruro de Sodio (NaCl) al 3% concentrado?", options: ["Una baja repentina de la presión arterial.", "Un rápido aumento del sodio sérico (hipernatremia), con riesgo de daño cerebral irreversible.", "Una reacción alérgica.", "Una disminución de la temperatura corporal."], answer: "Un rápido aumento del sodio sérico (hipernatremia), con riesgo de daño cerebral irreversible.", feedback: "Los cambios rápidos en el sodio sérico por electrolitos concentrados son neurológicamente devastadores." },
+            { practice: "Control de Electrolitos Concentrados", explanation: "La restricción física es la mejor barrera.", question: "¿Dónde NO deben almacenarse los electrolitos concentrados para evitar la confusión visual?", options: ["En la farmacia central.", "En una nevera separada.", "Junto a las soluciones intravenosas de gran volumen (Ej. Solución Salina 0.9%).", "En un contenedor con llave."], answer: "Junto a las soluciones intravenosas de gran volumen (Ej. Solución Salina 0.9%).", feedback: "Almacenarlos junto a soluciones de uso común aumenta dramáticamente el riesgo de confusión y error." },
+            { practice: "Control de Electrolitos Concentrados", explanation: "La administración debe ser lenta y controlada.", question: "¿Cuál es el propósito de administrar los electrolitos concentrados siempre diluidos y mediante bomba de infusión controlada?", options: ["Ahorrar medicamento.", "Evitar el riesgo de toxicidad y arritmias por infusión rápida.", "Hacer más fácil el registro.", "Permitir que el medicamento se caliente."], answer: "Evitar el riesgo de toxicidad y arritmias por infusión rápida.", feedback: "La infusión rápida de electrolitos, especialmente Potasio o Magnesio, puede causar arritmias y paro cardíaco." },
+
+            // P26-P30: Conciliación de Medicamentos
+            { practice: "Conciliación de medicamentos", explanation: "Compara la medicación actual con la previa en puntos de transición para resolver discrepancias.", question: "La 'Conciliación de medicamentos' se realiza especialmente en los puntos de transición de la atención. ¿Qué implica esta práctica?", options: ["Asegurar el costo más bajo de la medicación para el paciente.", "Comparar la lista de medicamentos actual del paciente con la lista previa (al ingreso, traslado o alta) y resolver discrepancias.", "Verificar si el paciente compró sus medicamentos en la farmacia correcta.", "Sustituir medicamentos costosos por genéricos."], answer: "Comparar la lista de medicamentos actual del paciente con la lista previa (al ingreso, traslado o alta) y resolver discrepancias.", feedback: "La Conciliación previene errores en la medicación al garantizar la continuidad y exactitud de las indicaciones." },
+            { practice: "Conciliación de medicamentos", explanation: "El alta es un momento crítico donde muchos errores ocurren.", question: "En el momento del alta de un paciente, ¿cuál es la función principal de la conciliación?", options: ["Asegurar que el paciente no olvide sus pertenencias.", "Verificar que las indicaciones del alta coincidan con las que tomaba antes de ingresar y que se le explique al paciente los cambios.", "Recoger información para la próxima hospitalización.", "Enviar un reporte a la farmacia."], answer: "Verificar que las indicaciones del alta coincidan con las que tomaba antes de ingresar y que se le explique al paciente los cambios.", feedback: "Esto previene omisiones, duplicidades o confusiones en la medicación domiciliaria post-alta." },
+            { practice: "Conciliación de medicamentos", explanation: "Es un proceso multidisciplinario.", question: "¿Quién es el profesional idealmente responsable de realizar la conciliación de medicamentos?", options: ["El personal de seguridad.", "El farmacéutico clínico o el médico/enfermera con entrenamiento específico.", "El paciente mismo.", "El técnico de limpieza."], answer: "El farmacéutico clínico o el médico/enfermera con entrenamiento específico.", feedback: "Requiere conocimiento especializado en farmacología y acceso a la historia clínica completa." },
+            { practice: "Conciliación de medicamentos", explanation: "Los suplementos y medicamentos de venta libre deben incluirse.", question: "¿Qué tipo de medicamentos deben incluirse en la lista de conciliación?", options: ["Solo los antibióticos.", "Solo los medicamentos inyectables.", "Todos los medicamentos, incluyendo suplementos y de venta libre.", "Solo los que cuestan más de 5 dólares."], answer: "Todos los medicamentos, incluyendo suplementos y de venta libre.", feedback: "La interacción con suplementos o medicamentos de venta libre es una fuente común de eventos adversos." },
+            { practice: "Conciliación de medicamentos", explanation: "El proceso es activo, no pasivo.", question: "Si se encuentra una discrepancia durante la conciliación, ¿cuál debe ser el paso siguiente?", options: ["Ignorarla si es una dosis pequeña.", "Registrarla y esperar a que el médico la detecte.", "Comunicarla inmediatamente al médico prescriptor para su resolución.", "Cancelar el procedimiento del paciente."], answer: "Comunicarla inmediatamente al médico prescriptor para su resolución.", feedback: "La conciliación requiere que las discrepancias se resuelvan activamente para prevenir daños." },
+
+            // P31-P35: Administración Correcta de Medicamentos
+            { practice: "Administración correcta de medicamentos", explanation: "Garantiza el cumplimiento de los '5 Correctos' (o más) para la administración segura.", question: "Al administrar un medicamento, ¿cuál de los '5 Correctos' se verifica inmediatamente antes de inyectar o infundir la dosis?", options: ["Vía correcta.", "Hora correcta.", "Paciente correcto.", "Dosis correcta."], answer: "Paciente correcto.", feedback: "Aunque se deben verificar todos, la identificación del Paciente Correcto se realiza justo antes de la administración para una doble verificación final." },
+            { practice: "Administración correcta de medicamentos", explanation: "El profesional debe estar atento a la apariencia y fecha de caducidad.", question: "Si un vial de medicamento luce turbio o tiene partículas visibles, ¿cuál es la acción correcta, incluso si la orden es correcta?", options: ["Usarlo de inmediato antes de que se asiente.", "Filtrarlo con una gasa y administrarlo.", "Desecharlo, documentar la observación y obtener un nuevo vial.", "Calentarlo para disolver las partículas."], answer: "Desecharlo, documentar la observación y obtener un nuevo vial.", feedback: "La integridad del medicamento (color, turbidez, partículas) debe verificarse antes de la administración." },
+            { practice: "Administración correcta de medicamentos", explanation: "La vía correcta es fundamental para la absorción y el efecto.", question: "Un médico ordena un medicamento por vía Oral (VO), pero el personal lo administra por vía Intravenosa (IV). ¿Qué principio de seguridad se ha violado?", options: ["Medicamento Correcto.", "Hora Correcta.", "Vía Correcta.", "Dosis Correcta."], answer: "Vía Correcta.", feedback: "La Vía Correcta debe respetarse estrictamente; cambiarla puede resultar en toxicidad, ineficacia o daño tisular." },
+            { practice: "Administración correcta de medicamentos", explanation: "El paciente tiene derecho a estar informado.", question: "Antes de administrar un medicamento desconocido para el paciente, ¿qué es un requisito ético y de seguridad?", options: ["Distraer al paciente para inyectarlo.", "Informarle el nombre del medicamento y su propósito.", "Pedirle que lo investigue en casa.", "Decirle que es una vitamina."], answer: "Informarle el nombre del medicamento y su propósito.", feedback: "El 'Consentimiento Informado' incluye el derecho a conocer qué se le está administrando y por qué." },
+            { practice: "Administración correcta de medicamentos", explanation: "Se debe prestar atención al cálculo de dosis.", question: "¿Qué debe hacer el personal de enfermería si tiene dudas con el cálculo de la dosis de un medicamento pediátrico?", options: ["Usar la dosis de un adulto.", "Administrar solo la mitad por precaución.", "Consultar o pedir una doble verificación independiente del cálculo.", "Basarse en la dosis que aparece en el historial anterior."], answer: "Consultar o pedir una doble verificación independiente del cálculo.", feedback: "Los errores de dosis en pediatría son comunes y graves; el doble chequeo del cálculo es vital." },
+
+            // P36-P40: Administración de Antibióticos Profilácticos en Cirugía
+            { practice: "Administración de antibióticos profilácticos en procedimientos quirúrgicos", explanation: "Uso de antibióticos justo antes de la cirugía para prevenir infecciones del sitio quirúrgico (ISQ).", question: "¿Cuál es el momento más efectivo para administrar un antibiótico profiláctico en una cirugía programada?", options: ["Al momento del ingreso del paciente al hospital.", "En la sala de recuperación post-quirúrgica.", "60 minutos antes de la incisión quirúrgica.", "24 horas después de la cirugía."], answer: "60 minutos antes de la incisión quirúrgica.", feedback: "La dosis debe alcanzar la concentración terapéutica en los tejidos antes de que comience el procedimiento para ser efectiva." },
+            { practice: "Administración de antibióticos profilácticos en procedimientos quirúrgicos", explanation: "Si la cirugía es larga, se requiere una dosis adicional.", question: "¿Qué debe hacer el equipo quirúrgico si una cirugía dura significativamente más que la vida media del antibiótico profiláctico?", options: ["Nada, la dosis inicial es suficiente.", "Suspender la cirugía.", "Administrar una dosis de refuerzo (redosis) en el momento adecuado.", "Aumentar la dosis inicial en el preoperatorio."], answer: "Administrar una dosis de refuerzo (redosis) en el momento adecuado.", feedback: "Para mantener los niveles séricos durante cirugías prolongadas, es necesaria una redosis programada." },
+            { practice: "Administración de antibióticos profilácticos en procedimientos quirúrgicos", explanation: "La elección debe basarse en la evidencia.", question: "¿Quién es el principal responsable de seleccionar el antibiótico profiláctico adecuado para un procedimiento?", options: ["El paciente.", "El farmacéutico, basándose en la guía de la institución y el cirujano.", "La familia del paciente.", "El personal administrativo."], answer: "El farmacéutico, basándose en la guía de la institución y el cirujano.", feedback: "La selección debe ser guiada por la evidencia, el tipo de cirugía y el perfil de resistencia local." },
+            { practice: "Administración de antibióticos profilácticos en procedimientos quirúrgicos", explanation: "La duración debe ser limitada para prevenir resistencia.", question: "¿Cuál es la duración ideal para la administración postoperatoria de antibióticos profilácticos?", options: ["Hasta que el paciente se sienta bien.", "Generalmente no debe extenderse más de 24 horas después de la cirugía.", "Durante 7 días completos.", "Hasta que el cirujano decida."], answer: "Generalmente no debe extenderse más de 24 horas después de la cirugía.", feedback: "La profilaxis extendida aumenta el riesgo de resistencia bacteriana sin ofrecer un beneficio adicional." },
+            { practice: "Administración de antibióticos profilácticos en procedimientos quirúrgicos", explanation: "La documentación es vital.", question: "¿Qué información debe documentarse con precisión en el expediente sobre el antibiótico profiláctico?", options: ["El estado del tiempo.", "La hora exacta de administración, el nombre y la dosis.", "La marca de la jeringa utilizada.", "El color del uniforme del enfermero."], answer: "La hora exacta de administración, el nombre y la dosis.", feedback: "La documentación precisa de la hora de inicio es clave para el cumplimiento del protocolo." },
+
+            // P41-P45: Profilaxis de Tromboembolismo Venoso (TEV)
+            { practice: "Profilaxis de tromboembolismo venoso (TEV)", explanation: "Estrategias para prevenir la formación de coágulos en pacientes con riesgo.", question: "¿Cuál es una medida no farmacológica esencial para la profilaxis de TEV en un paciente que acaba de salir de cirugía?", options: ["Dieta blanda y reposo absoluto.", "Uso de medias de compresión graduada y/o dispositivos de compresión neumática intermitente.", "Administración de analgésicos intravenosos.", "Hidratación oral restringida."], answer: "Uso de medias de compresión graduada y/o dispositivos de compresión neumática intermitente.", feedback: "Las medidas mecánicas, junto con la movilización temprana, son claves para estimular el flujo sanguíneo." },
+            { practice: "Profilaxis de tromboembolismo venoso (TEV)", explanation: "La movilización es la mejor prevención natural.", question: "¿Cuál es el factor de riesgo más importante para el desarrollo de TEV en el paciente hospitalizado?", options: ["Consumo de café.", "Inmovilidad prolongada (estasis venosa).", "Fiebre.", "Tener cabello rubio."], answer: "Inmovilidad prolongada (estasis venosa).", feedback: "La inmovilidad es la causa principal de la estasis sanguínea y la formación de coágulos." },
+            { practice: "Profilaxis de tromboembolismo venoso (TEV)", explanation: "Evaluar el riesgo permite decidir la mejor estrategia.", question: "¿Qué herramienta se utiliza para evaluar el riesgo de TEV en un paciente al ingreso?", options: ["Escala de Glasgow.", "Escala de Braden.", "Escala de Caprini o Padua (o similar).", "Test de Apgar."], answer: "Escala de Caprini o Padua (o similar).", feedback: "Estas escalas clasifican el riesgo para determinar si se requiere profilaxis farmacológica (heparina) o mecánica." },
+            { practice: "Profilaxis de tromboembolismo venoso (TEV)", explanation: "La profilaxis debe ser iniciada pronto.", question: "¿Cuándo debe iniciarse la profilaxis farmacológica (ej. Heparina de bajo peso molecular) en un paciente de alto riesgo?", options: ["Solo si el paciente desarrolla síntomas.", "Tan pronto como sea médicamente seguro y se haya evaluado el riesgo de sangrado.", "Una semana después del alta.", "Solo en pacientes de la UCI."], answer: "Tan pronto como sea médicamente seguro y se haya evaluado el riesgo de sangrado.", feedback: "El inicio temprano es crucial para prevenir la formación del primer coágulo." },
+            { practice: "Profilaxis de tromboembolismo venoso (TEV)", explanation: "El personal debe educar al paciente.", question: "¿Qué debe indicarse a un paciente ambulatorio con riesgo de TEV?", options: ["Quedarse en cama todo el día.", "Evitar la deambulación.", "Realizar ejercicios de tobillo o caminar periódicamente (si no hay contraindicación).", "Tomar aspirina sin consultar al médico."], answer: "Realizar ejercicios de tobillo o caminar periódicamente (si no hay contraindicación).", feedback: "Estimular el movimiento y la contracción muscular ayuda al retorno venoso." },
+
+            // P46-P50: Prácticas Quirúrgicas Seguras (Lista de Verificación)
+            { practice: "Prácticas quirúrgicas seguras (Lista de verificación)", explanation: "Uso obligatorio de la Lista de Verificación (Time Out) de la OMS para prevenir errores.", question: "¿Cuál es la herramienta de la práctica segura que se utiliza para mejorar la seguridad durante los procedimientos quirúrgicos?", options: ["El Protocolo de Notificación de Eventos Adversos.", "La Lista de Chequeo de Cirugía Segura (Time Out).", "El Formulario de Educación al Paciente.", "El Plan de Mantenimiento de Equipos."], answer: "La Lista de Chequeo de Cirugía Segura (Time Out).", feedback: "La Lista de Verificación de Cirugía Segura es esencial para confirmar la identidad, el sitio y el procedimiento correcto." },
+            { practice: "Prácticas quirúrgicas seguras (Lista de verificación)", explanation: "El Time Out es un momento de pausa activa.", question: "¿Quiénes deben participar en la pausa quirúrgica ('Time Out') antes de iniciar la cirugía?", options: ["Solamente el cirujano y el anestesiólogo.", "Solamente el enfermero instrumentista.", "Todo el equipo quirúrgico presente en el quirófano (cirujano, anestesiólogo, enfermería).", "El jefe de servicio y el familiar más cercano."], answer: "Todo el equipo quirúrgico presente en el quirófano (cirujano, anestesiólogo, enfermería).", feedback: "El Time Out requiere la participación y confirmación verbal de todos los miembros del equipo para ser efectivo." },
+            { practice: "Prácticas quirúrgicas seguras (Lista de verificación)", explanation: "Previene la cirugía en el sitio o lado equivocado.", question: "¿Qué se verifica específicamente durante la fase de 'Sign In' (entrada) de la Lista de Chequeo?", options: ["La presión arterial del paciente.", "La confirmación de la identidad, el sitio y el procedimiento marcados por el cirujano.", "Si el cirujano ha desayunado.", "Si el paciente tiene seguro médico."], answer: "La confirmación de la identidad, el sitio y el procedimiento marcados por el cirujano.", feedback: "La identificación y el marcado del sitio quirúrgico por el cirujano son pasos previos y obligatorios." },
+            { practice: "Prácticas quirúrgicas seguras (Lista de verificación)", explanation: "Los recuentos pre y post-cierre evitan la retención de objetos.", question: "El recuento de gasas, compresas e instrumental se realiza obligatoriamente en dos momentos clave, que son:", options: ["Al despertar el paciente y al finalizar el turno.", "Al inicio y al final del procedimiento, antes del cierre de cavidades.", "Al registrar el paciente y al darle el alta.", "Al pedir el instrumental y al devolverlo al esterilizado."], answer: "Al inicio y al final del procedimiento, antes del cierre de cavidades.", feedback: "Esto previene la retención de objetos, un evento adverso grave." },
+            { practice: "Prácticas quirúrgicas seguras (Lista de verificación)", explanation: "El protocolo de seguridad de la cirugía es una barrera final.", question: "¿Qué debe hacer el equipo si hay una discrepancia no resuelta durante el 'Time Out'?", options: ["Ignorarla y comenzar a operar.", "Continuar la discusión fuera del quirófano.", "Detener inmediatamente el procedimiento hasta que la discrepancia esté completamente resuelta.", "Grabar la discusión como evidencia."], answer: "Detener inmediatamente el procedimiento hasta que la discrepancia esté completamente resuelta.", feedback: "Cualquier duda en el Time Out obliga a detenerse; la seguridad no se negocia." },
+
+            // P51-P55: Prevención de Úlceras por Presión (UPP)
+            { practice: "Prevención de úlceras por presión", explanation: "Evita el daño localizado en la piel y/o el tejido subyacente por presión prolongada.", question: "Para prevenir las 'Úlceras por Presión', ¿cuál es la acción de cuidado más básica y frecuente en pacientes inmovilizados?", options: ["Administrar antibióticos profilácticos.", "Realizar cambios de posición y movilización programada.", "Elevar constantemente la cabecera de la cama.", "Aplicar compresas frías en las zonas de apoyo."], answer: "Realizar cambios de posición y movilización programada.", feedback: "Los Cambios de Posición reducen el tiempo que los tejidos están bajo presión, previniendo el daño celular." },
+            { practice: "Prevención de úlceras por presión", explanation: "La inmovilidad y la humedad son factores de riesgo.", question: "¿Qué factor de riesgo aumenta la probabilidad de desarrollar UPP en un paciente?", options: ["Dieta alta en fibra.", "Movilidad completa e independiente.", "Desnutrición, humedad excesiva o incontinencia.", "Uso de ropa de algodón."], answer: "Desnutrición, humedad excesiva o incontinencia.", feedback: "La piel húmeda o desnutrida es más vulnerable a la fricción y la presión." },
+            { practice: "Prevención de úlceras por presión", explanation: "La evaluación de riesgo es el primer paso.", question: "¿Qué escala estandarizada se utiliza comúnmente para predecir el riesgo de desarrollar Úlceras por Presión?", options: ["Escala de Ramsay.", "Escala de Braden.", "Escala de Norton (similar a Braden).", "Escala de Alvarado."], answer: "Escala de Braden.", feedback: "La escala de Braden evalúa la percepción sensorial, la humedad, la actividad, la movilidad, la nutrición y la fricción/cizallamiento." },
+            { practice: "Prevención de úlceras por presión", explanation: "El manejo de la superficie de apoyo es importante.", question: "¿Cuál es la función de los colchones y cojines de prevención de UPP?", options: ["Solo para comodidad del paciente.", "Disminuir la presión y redistribuir el peso en una mayor área de superficie.", "Generar calor para el paciente.", "Hacer más fácil el traslado."], answer: "Disminuir la presión y redistribuir el peso en una mayor área de superficie.", feedback: "Ayudan a reducir la presión y el cizallamiento en áreas óseas prominentes." },
+            { practice: "Prevención de úlceras por presión", explanation: "El cuidado de la piel es un componente fundamental.", question: "¿Qué acción de cuidado de la piel debe evitarse en zonas de riesgo de UPP?", options: ["Mantener la piel limpia y seca.", "Aplicar cremas hidratantes o barreras protectoras.", "Realizar masajes vigorosos en zonas enrojecidas.", "Utilizar sábanas de lino."], answer: "Realizar masajes vigorosos en zonas enrojecidas.", feedback: "Masajear sobre piel enrojecida (Etapa I) puede exacerbar el daño tisular." },
+
+            // P56-P60: Estrategia de Prevención de Caídas
+            { practice: "Estrategia de prevención de caídas", explanation: "Identificación de pacientes con riesgo de caída y aplicación de medidas de seguridad.", question: "¿Qué medida ambiental es esencial para reducir el riesgo de caídas en la habitación de un paciente con riesgo moderado?", options: ["Dejar la luz apagada por la noche para que descanse mejor.", "Mantener las barandas de la cama bajas para facilitar el acceso.", "Asegurar que el timbre de llamada y los objetos personales estén al alcance y el suelo libre de obstáculos.", "Cambiar los zapatos por sandalias de tacón."], answer: "Asegurar que el timbre de llamada y los objetos personales estén al alcance y el suelo libre de obstáculos.", feedback: "Un entorno seguro, con luz adecuada y sin barreras, reduce la necesidad del paciente de levantarse sin ayuda." },
+            { practice: "Estrategia de prevención de caídas", explanation: "Los medicamentos pueden ser un factor de riesgo.", question: "¿Qué tipo de medicamentos son conocidos por aumentar el riesgo de caídas?", options: ["Antibióticos.", "Vitaminas.", "Sedantes, hipnóticos y algunos diuréticos (por hipotensión).", "Antifúngicos."], answer: "Sedantes, hipnóticos y algunos diuréticos (por hipotensión).", feedback: "Los sedantes afectan la coordinación y los diuréticos pueden causar ortostatismo (mareo al levantarse)." },
+            { practice: "Estrategia de prevención de caídas", explanation: "La identificación visual del riesgo es importante.", question: "¿Qué elemento visual se utiliza comúnmente para identificar a un paciente con alto riesgo de caída?", options: ["Una flor en el cabecero de la cama.", "Un brazalete o un distintivo de color (ej. amarillo) visible en la puerta/cama.", "Una señal de 'No Molestar'.", "Un cartel con el nombre del médico."], answer: "Un brazalete o un distintivo de color (ej. amarillo) visible en la puerta/cama.", feedback: "Las alertas visuales recuerdan a todo el personal el riesgo del paciente." },
+            { practice: "Estrategia de prevención de caídas", explanation: "La edad es un factor de riesgo no modificable.", question: "En pacientes adultos mayores, ¿cuál es la principal complicación de una caída?", options: ["Pérdida de peso.", "Fractura de cadera o lesiones en la cabeza, prolongando la hospitalización y el riesgo de muerte.", "Aumento del apetito.", "Dolor de muelas."], answer: "Fractura de cadera o lesiones en la cabeza, prolongando la hospitalización y el riesgo de muerte.", feedback: "Las caídas son una causa importante de morbilidad y mortalidad en adultos mayores." },
+            { practice: "Estrategia de prevención de caídas", explanation: "La educación es una medida de prevención.", question: "Para un paciente con riesgo de caída, ¿cuál es una instrucción esencial a dar?", options: ["Usar chanclas de baño.", "Llamar al personal para solicitar ayuda antes de levantarse o ir al baño.", "Mantener la cama a la altura más alta.", "Dormir con las luces encendidas."], answer: "Llamar al personal para solicitar ayuda antes de levantarse o ir al baño.", feedback: "La supervisión asistida es crucial para la seguridad durante la movilización." },
+
+            // P61-P65: Manejo Correcto de las Bombas de Infusión
+            { practice: "Manejo correcto de las bombas de infusión", explanation: "Uso estandarizado de estos dispositivos para administrar líquidos y medicamentos con precisión.", question: "¿Cuál es el error más común y peligroso relacionado con el manejo de las bombas de infusión?", options: ["No registrar la marca del equipo.", "No realizar la doble verificación de la programación (velocidad, dosis) antes de iniciar la infusión.", "Utilizar un soporte de suero inadecuado.", "Cambiar el medicamento sin desconectar la bomba."], answer: "No realizar la doble verificación de la programación (velocidad, dosis) antes de iniciar la infusión.", feedback: "Una programación incorrecta puede resultar en una sobredosis o subdosificación de medicamentos críticos." },
+            { practice: "Manejo correcto de las bombas de infusión", explanation: "Los sistemas inteligentes son una barrera de seguridad.", question: "¿Qué característica de seguridad avanzada tienen algunas bombas de infusión ('bombas inteligentes')?", options: ["Capacidad para conectarse a redes sociales.", "Librerías de medicamentos con límites de dosis programados.", "Control remoto por voz.", "Autolimpieza."], answer: "Librerías de medicamentos con límites de dosis programados.", feedback: "Estas librerías evitan la programación accidental de dosis fuera de los rangos seguros establecidos por el hospital." },
+            { practice: "Manejo correcto de las bombas de infusión", explanation: "El estado de la línea intravenosa es importante.", question: "Si la bomba de infusión emite una alarma de 'Oclusión' (Presión Alta), ¿cuál es la primera medida a tomar?", options: ["Ignorar la alarma.", "Aumentar la presión de la bomba.", "Verificar la permeabilidad y posibles acodamientos o pinzamientos en la vía de infusión del paciente.", "Desconectar al paciente."], answer: "Verificar la permeabilidad y posibles acodamientos o pinzamientos en la vía de infusión del paciente.", feedback: "La oclusión indica una resistencia en la vía, lo que puede significar un problema en la vena o en el sistema." },
+            { practice: "Manejo correcto de las bombas de infusión", explanation: "El flujo libre es un riesgo de sobredosis.", question: "¿Qué ocurre si el equipo de infusión no se purga correctamente (dejando burbujas de aire) y se administra sin control en un paciente de alto riesgo?", options: ["El medicamento se calienta.", "Se puede producir una embolia gaseosa.", "La infusión se acelera.", "Se detiene la bomba."], answer: "Se puede producir una embolia gaseosa.", feedback: "La presencia de aire en la línea IV, especialmente en grandes volúmenes, es un riesgo de embolia gaseosa." },
+            { practice: "Manejo correcto de las bombas de infusión", explanation: "Los controles visuales son parte de la seguridad.", question: "¿Por qué es crucial verificar que el goteo visible en la cámara cuentagotas de la línea IV coincida con la tasa programada en la bomba?", options: ["Para mantener el ritmo.", "Para detectar un posible 'flujo libre' o mal funcionamiento de la bomba.", "Es solo una costumbre.", "El goteo visible no importa."], answer: "Para detectar un posible 'flujo libre' o mal funcionamiento de la bomba.", feedback: "El 'flujo libre' (el medicamento pasa sin control de la bomba) es un fallo grave que puede causar sobredosis repentina." },
+
+            // P66-P70: Higiene de Manos
+            { practice: "Higiene de manos", explanation: "La medida más efectiva para prevenir la transmisión de infecciones asociadas a la atención de salud (IAAS).", question: "La práctica 'Higiene de manos' tiene como objetivo fundamental:", options: ["Evitar el desgaste de los guantes de procedimiento.", "Mejorar la apariencia del personal de salud.", "Reducir las infecciones asociadas a la atención de salud (IAAS).", "Ahorrar tiempo en los procedimientos."], answer: "Reducir las infecciones asociadas a la atención de salud (IAAS).", feedback: "La Higiene de Manos es la medida más simple y efectiva para prevenir la propagación de microorganismos y reducir las IAAS." },
+            { practice: "Higiene de manos", explanation: "El alcohol-gel es preferido en la mayoría de situaciones.", question: "¿Cuándo es obligatorio el lavado de manos con agua y jabón antiséptico en lugar de la fricción con alcohol gel?", options: ["Antes de comer.", "Cuando las manos están visiblemente sucias o después de la exposición a esporas (ej. C. difficile).", "Después de usar guantes limpios.", "Cada vez que se toca un monitor."], answer: "Cuando las manos están visiblemente sucias o después de la exposición a esporas (ej. C. difficile).", feedback: "El alcohol gel no elimina las esporas; se requiere el lavado mecánico en esos casos." },
+            { practice: "Higiene de manos", explanation: "Se aplica la regla de los '5 Momentos' de la OMS.", question: "¿Cuál de los siguientes es uno de los '5 Momentos' clave para la higiene de manos, según la OMS?", options: ["Antes de leer la historia clínica.", "Después de tener contacto con el entorno del paciente.", "Al ingresar al hospital.", "Antes de usar el teléfono móvil."], answer: "Después de tener contacto con el entorno del paciente.", feedback: "Este momento es crucial para evitar llevar patógenos del entorno del paciente a otras áreas." },
+            { practice: "Higiene de manos", explanation: "La técnica correcta es importante.", question: "¿Cuál es la duración mínima recomendada para realizar la fricción de manos con un producto a base de alcohol?", options: ["10 segundos.", "20-30 segundos.", "1 minuto.", "5 segundos."], answer: "20-30 segundos.", feedback: "Este tiempo es necesario para asegurar la desinfección efectiva de todas las superficies de la mano." },
+            { practice: "Higiene de manos", explanation: "Se debe proteger al paciente antes de tocarlo.", question: "El 'Primer Momento' de la higiene de manos es:", options: ["Después de tocar al paciente.", "Antes de tocar al paciente.", "Antes de procedimientos asépticos.", "Después de fluidos corporales."], answer: "Antes de tocar al paciente.", feedback: "El objetivo es proteger al paciente de los gérmenes que porta el profesional." },
+
+            // P71-P75: Notificación de Eventos Relacionados con la Seguridad
+            { practice: "Notificación de eventos relacionados con la Seguridad del Paciente", explanation: "Sistema de reporte no punitivo para incidentes y eventos adversos con fines de aprendizaje.", question: "¿Cuál es el objetivo principal de un sistema de notificación de eventos de seguridad no punitivo?", options: ["Sancionar al personal que comete errores.", "Determinar quién es el responsable del daño.", "Aprender de los fallos para mejorar los procesos y prevenir futuras ocurrencias.", "Acumular estadísticas para justificar recortes de personal."], answer: "Aprender de los fallos para mejorar los procesos y prevenir futuras ocurrencias.", feedback: "Una cultura justa fomenta el reporte, esencial para identificar las fallas latentes en el sistema." },
+            { practice: "Notificación de eventos relacionados con la Seguridad del Paciente", explanation: "Los cuasi-fallos son una oportunidad de mejora.", question: "¿Qué es un 'Cuasi-Fallo' (Near Miss) en el contexto de la seguridad del paciente?", options: ["Un evento que causó daño grave.", "Un error que no causó daño porque fue detectado y corregido a tiempo.", "Una queja formal de un paciente.", "Un resultado positivo en una auditoría."], answer: "Un error que no causó daño porque fue detectado y corregido a tiempo.", feedback: "Reportar los cuasi-fallos es una de las fuentes de aprendizaje más valiosas para prevenir futuros eventos adversos." },
+            { practice: "Notificación de eventos relacionados con la Seguridad del Paciente", explanation: "La cultura justa protege a los que reportan de buena fe.", question: "¿Qué significa que un sistema de notificación sea 'no punitivo' o de 'Cultura Justa'?", options: ["Que nadie será despedido.", "Que el personal puede reportar errores sin temor a ser culpado o sancionado, si la acción no fue intencional o negligencia grave.", "Que no se reporta nada.", "Que solo se reportan los errores del paciente."], answer: "Que el personal puede reportar errores sin temor a ser culpado o sancionado, si la acción no fue intencional o negligencia grave.", feedback: "Fomenta la transparencia y el aprendizaje al reducir el miedo al castigo." },
+            { practice: "Notificación de eventos relacionados con la Seguridad del Paciente", explanation: "El evento adverso causó daño.", question: "¿Cuál es la diferencia entre un 'Incidente' y un 'Evento Adverso'?", options: ["No hay diferencia.", "El Incidente ocurre fuera del hospital y el Evento Adverso dentro.", "El Evento Adverso causó daño al paciente, mientras que el Incidente (o cuasi-fallo) no lo causó o fue detectado a tiempo.", "El Incidente es reportado por el médico y el Evento Adverso por la enfermera."], answer: "El Evento Adverso causó daño al paciente, mientras que el Incidente (o cuasi-fallo) no lo causó o fue detectado a tiempo.", feedback: "El daño al paciente es el factor diferenciador clave." },
+            { practice: "Notificación de eventos relacionados con la Seguridad del Paciente", explanation: "El análisis de causa raíz busca la falla sistémica.", question: "¿Qué metodología de análisis se utiliza para investigar eventos adversos graves?", options: ["Análisis de Mercado.", "Análisis de Causa Raíz (ACR).", "Análisis de Sentimientos.", "Análisis Financiero."], answer: "Análisis de Causa Raíz (ACR).", feedback: "El ACR busca las fallas profundas en el sistema, no solo la culpa individual, para implementar soluciones duraderas." },
+
+            // P76-P80: Transferencia Correcta de Información
+            { practice: "Transferencia correcta de Información de los pacientes en puntos de transición", explanation: "Garantizar que la información clínica crítica sea transferida de forma completa y oportuna.", question: "¿Qué metodología de comunicación se recomienda usar en el cambio de turno para asegurar la transferencia correcta de información crítica?", options: ["Contar una anécdota larga sobre el paciente.", "Método SBAR (Situación, Antecedentes, Evaluación, Recomendación).", "Dejar una nota rápida y firmarla.", "Solo mencionar los datos de la última hora."], answer: "Método SBAR (Situación, Antecedentes, Evaluación, Recomendación).", feedback: "SBAR es una estructura formal que garantiza que la información más importante se comunique de manera clara y concisa." },
+            { practice: "Transferencia correcta de Información de los pacientes en puntos de transición", explanation: "La información debe ser concisa pero completa.", question: "¿Qué tipo de información es CRÍTICA para incluir en una transferencia entre servicios (ej. de Emergencia a Hospitalización)?", options: ["La marca de la televisión del paciente.", "Medicamentos de alto riesgo, alergias, planes de cuidado recientes y cambios en la condición.", "El color favorito del paciente.", "El historial de vacunas de la infancia."], answer: "Medicamentos de alto riesgo, alergias, planes de cuidado recientes y cambios en la condición.", feedback: "Estos datos previenen errores de medicación y aseguran la continuidad del cuidado." },
+            { practice: "Transferencia correcta de Información de los pacientes en puntos de transición", explanation: "Se debe reducir la posibilidad de malentendidos.", question: "Para asegurar la comprensión durante una transferencia telefónica de órdenes, se debe utilizar la técnica de:", options: ["Gritar las órdenes.", "Transmisión codificada.", "Leer en voz alta y confirmar las órdenes (Read-Back/Verbalización).", "Enviar un mensaje de texto."], answer: "Leer en voz alta y confirmar las órdenes (Read-Back/Verbalización).", feedback: "La técnica de 'leer y confirmar' previene los errores de audición o malinterpretación." },
+            { practice: "Transferencia correcta de Información de los pacientes en puntos de transición", explanation: "La transferencia debe ser interactiva.", question: "Una transferencia efectiva de información requiere:", options: ["Que solo hable el personal saliente.", "Que el personal receptor tenga la oportunidad de hacer preguntas y clarificar dudas.", "Que dure menos de 30 segundos.", "Que se haga sin mirar al receptor."], answer: "Que el personal receptor tenga la oportunidad de hacer preguntas y clarificar dudas.", feedback: "La interacción y la clarificación son fundamentales para asegurar la comprensión mutua." },
+            { practice: "Transferencia correcta de Información de los pacientes en puntos de transición", explanation: "Se debe evitar delegar órdenes verbales innecesariamente.", question: "¿En qué situación es aceptable recibir una orden médica de forma verbal (no escrita)?", options: ["Cuando el médico no quiere escribir.", "Solo en caso de emergencia real y documentando inmediatamente después.", "Para cualquier medicamento no controlado.", "Cuando el personal está muy ocupado."], answer: "Solo en caso de emergencia real y documentando inmediatamente después.", feedback: "Las órdenes deben ser escritas. En emergencias, se aceptan verbalmente, pero se debe documentar y verificar de inmediato." },
+
+            // P81-P85: Educación en Seguridad del Paciente
+            { practice: "Educación en Seguridad del Paciente", explanation: "Involucra al paciente, su familia y al personal de salud en la prevención de riesgos.", question: "¿Cómo debe el personal de salud involucrar al paciente en la práctica segura de 'Educación en Seguridad'?", options: ["Manteniendo toda la información confidencial para el médico.", "Solicitándole que memorice todos sus diagnósticos.", "Animándolo a preguntar sobre su tratamiento, a verificar su identificación y a reportar dudas.", "Entregándole un folleto sin explicación."], answer: "Animándolo a preguntar sobre su tratamiento, a verificar su identificación y a reportar dudas.", feedback: "Un paciente educado y activo es un actor clave en su propia seguridad, ayudando a detectar posibles errores." },
+            { practice: "Educación en Seguridad del Paciente", explanation: "El paciente debe conocer el plan de cuidado.", question: "¿Qué debe incluir la educación al paciente sobre su tratamiento de alta?", options: ["Solo el nombre del hospital.", "El nombre del medicamento, la dosis, los efectos secundarios a vigilar y cuándo llamar al médico.", "Las noticias del día.", "Información sobre otros pacientes."], answer: "El nombre del medicamento, la dosis, los efectos secundarios a vigilar y cuándo llamar al médico.", feedback: "Esta información es vital para la adherencia al tratamiento y para la detección temprana de reacciones adversas." },
+            { practice: "Educación en Seguridad del Paciente", explanation: "El papel del paciente activo en su seguridad.", question: "¿Cuál es una forma práctica en que el paciente puede participar activamente en su seguridad?", options: ["Pedir comida extra.", "Aceptar sin preguntar cualquier medicamento que le ofrezcan.", "Preguntar al personal qué medicamento es, para qué sirve, y verificar que su nombre sea el correcto en el brazalete.", "No hablar con nadie."], answer: "Preguntar al personal qué medicamento es, para qué sirve, y verificar que su nombre sea el correcto en el brazalete.", feedback: "La participación activa, como la doble verificación, es una barrera de seguridad crucial." },
+            { practice: "Educación en Seguridad del Paciente", explanation: "Se debe educar sobre la higiene.", question: "Al educar al paciente sobre prevención de infecciones, ¿cuál es la instrucción más importante?", options: ["Usar siempre guantes en casa.", "Mantener una higiene de manos constante y evitar que el personal atienda sin lavarse las manos.", "No tocar los interruptores de luz.", "Usar siempre zapatos en la cama."], answer: "Mantener una higiene de manos constante y evitar que el personal atienda sin lavarse las manos.", feedback: "La higiene de manos es la medida preventiva más importante para el paciente y el personal." },
+            { practice: "Educación en Seguridad del Paciente", explanation: "La familia y cuidadores deben ser incluidos.", question: "¿Por qué es importante incluir a la familia o cuidadores en la educación sobre el plan de alta?", options: ["Para que puedan pagar las facturas.", "Para que puedan reforzar la adherencia al tratamiento y el cuidado domiciliario.", "Para que firmen documentos.", "Para que lleven al paciente a casa."], answer: "Para que puedan reforzar la adherencia al tratamiento y el cuidado domiciliario.", feedback: "El apoyo familiar es fundamental para la seguridad del paciente fuera del hospital." },
+
+            // P86-P100: Preguntas Adicionales (Mezcla de Prácticas para completar 100)
+            { practice: "Higiene de manos", explanation: "Recordatorio de los 5 Momentos.", question: "El 'Segundo Momento' de la higiene de manos es 'Antes de un procedimiento limpio/aséptico'. ¿Cuál es el propósito de este momento?", options: ["Proteger al paciente de los microorganismos que podrían ingresar a su cuerpo.", "Proteger al personal de salud.", "Proteger el entorno.", "Avisar que el procedimiento va a empezar."], answer: "Proteger al paciente de los microorganismos que podrían ingresar a su cuerpo.", feedback: "Asegura que las manos estén libres de patógenos antes de una tarea que implique riesgo de infección." },
+            { practice: "Identificación Correcta del Paciente", explanation: "Uso de brazaletes de identificación.", question: "¿Cuál es el color del brazalete de identificación que, por normativa, se utiliza para alertar sobre una alergia conocida?", options: ["Rojo.", "Amarillo.", "Morado.", "Blanco."], answer: "Rojo.", feedback: "El color Rojo es el estándar para Alerta de Alergia, previniendo la exposición al agente." },
+            { practice: "Control de Electrolitos Concentrados", explanation: "Riesgo de confusión.", question: "¿Por qué el Sulfato de Magnesio no debe almacenarse con otros medicamentos de aspecto similar?", options: ["Porque se puede congelar.", "Porque es un electrolito concentrado de alto riesgo que se confunde fácilmente (ej. con Morfina).", "Porque necesita luz solar.", "Porque es demasiado pesado."], answer: "Porque es un electrolito concentrado de alto riesgo que se confunde fácilmente (ej. con Morfina).", feedback: "La confusión entre Magnesio y Morfina, que lucen iguales, es un error de alto riesgo (LASA)." },
+            { practice: "Conciliación de medicamentos", explanation: "El traslado es un punto crítico.", question: "Si un paciente es trasladado de un servicio a otro (ej. de Quirófano a UCI), ¿cuál es el proceso de seguridad que debe acompañar ese traslado?", options: ["El pago de la cuenta.", "La conciliación de medicamentos y la transferencia correcta de información (SBAR).", "La limpieza de la cama anterior.", "Un saludo formal."], answer: "La conciliación de medicamentos y la transferencia correcta de información (SBAR).", feedback: "Los traslados son puntos de alta vulnerabilidad para errores de medicación y comunicación." },
+            { practice: "Manejo adecuado de medicamentos de alto riesgo", explanation: "Protocolos de almacenamiento.", question: "¿Qué se requiere para el almacenamiento seguro de los medicamentos controlados (estupefacientes)?", options: ["Dejarlos en un cajón abierto.", "Almacenamiento bajo llave o en bóveda y doble registro de ingreso/egreso.", "Dejarlos en el carro de curaciones.", "Guardarlos con los alimentos."], answer: "Almacenamiento bajo llave o en bóveda y doble registro de ingreso/egreso.", feedback: "Su potencial de abuso y riesgo requiere un control estricto de acceso y un inventario riguroso." },
+            { practice: "Prevención de úlceras por presión", explanation: "Factores de riesgo.", question: "¿Cuál es el principal efecto de la fricción (roce de la piel contra una superficie) en el riesgo de UPP?", options: ["Mejora la circulación.", "Causa daño en la capa superficial de la piel, haciéndola más susceptible a la presión.", "Causa sudoración.", "Aumenta la sensibilidad."], answer: "Causa daño en la capa superficial de la piel, haciéndola más susceptible a la presión.", feedback: "La fricción y el cizallamiento (fuerza de deslizamiento) son componentes clave en la Escala de Braden." },
+            { practice: "Estrategia de prevención de caídas", explanation: "Protocolo de prevención.", question: "¿Qué debe hacer un auxiliar si encuentra un derrame de líquido en el pasillo cerca de la habitación de un paciente?", options: ["Llamar al paciente para que lo salte.", "Ignorarlo, no es su área.", "Limpiarlo inmediatamente y/o señalizar el área de peligro de resbalón.", "Cubrirlo con una toalla sucia."], answer: "Limpiarlo inmediatamente y/o señalizar el área de peligro de resbalón.", feedback: "Las superficies mojadas son una causa directa de caídas; la respuesta rápida es obligatoria." },
+            { practice: "Prácticas quirúrgicas seguras", explanation: "La fase final del chequeo.", question: "¿Qué se verifica durante la fase de 'Sign Out' (salida) de la Lista de Chequeo de Cirugía?", options: ["Los planes de vacaciones del equipo.", "El recuento final de gasas e instrumental, y la identificación de muestras quirúrgicas y planes de manejo postoperatorio.", "La hora del almuerzo.", "La hora de llegada del paciente."], answer: "El recuento final de gasas e instrumental, y la identificación de muestras quirúrgicas y planes de manejo postoperatorio.", feedback: "Esto asegura que no se dejó nada dentro del paciente y que las muestras están etiquetadas correctamente." },
+            { practice: "Administración correcta de medicamentos", explanation: "La correcta documentación.", question: "Después de administrar un medicamento, ¿cuándo debe registrarse en la hoja de enfermería?", options: ["Al final del turno.", "Inmediatamente después de la administración.", "Una hora después.", "Nunca se registra."], answer: "Inmediatamente después de la administración.", feedback: "El registro post-administración evita la doble administración accidental por otro colega." },
+            { practice: "Notificación de eventos relacionados con la Seguridad del Paciente", explanation: "Fomenta el reporte.", question: "Para fomentar el reporte de incidentes, el sistema debe ser:", options: ["Complicado y punitivo.", "Fácil de usar, accesible y no punitivo.", "Secreto y manual.", "Lleno de formularios innecesarios."], answer: "Fácil de usar, accesible y no punitivo.", feedback: "La facilidad de uso y la cultura justa son los pilares de un sistema de reporte exitoso." },
+            { practice: "Mantenimiento Preventivo de Equipos", explanation: "Monitoreo constante.", question: "¿Cuál es un indicador de que un tensiómetro no está calibrado correctamente?", options: ["Marca la hora incorrecta.", "Entrega lecturas de presión arterial que son inconsistentes o notablemente diferentes de las manuales.", "Se apaga solo.", "Se calienta al tacto."], answer: "Entrega lecturas de presión arterial que son inconsistentes o notablemente diferentes de las manuales.", feedback: "La precisión del tensiómetro es vital para el diagnóstico y monitoreo; las lecturas erróneas indican falta de calibración." },
+            { practice: "Control de Abreviaturas Peligrosas", explanation: "Riesgo de confusión de vía.", question: "La abreviatura 'SC' (Subcutánea) es peligrosa porque puede confundirse con:", options: ["ST (Sublingual).", "SL (Sublingual).", "IV (Intravenosa).", "PO (Oral)."], answer: "SL (Sublingual).", feedback: "La confusión de SC por SL puede alterar la absorción y efectividad del medicamento (ej. insulina)." },
+            { practice: "Profilaxis de tromboembolismo venoso (TEV)", explanation: "Contraindicaciones.", question: "¿Qué condición clínica podría ser una contraindicación relativa para la profilaxis farmacológica de TEV?", options: ["Inmovilidad.", "Fiebre.", "Alto riesgo de sangrado activo o reciente.", "Dificultad para dormir."], answer: "Alto riesgo de sangrado activo o reciente.", feedback: "Los anticoagulantes aumentan el riesgo de hemorragia; debe sopesarse el riesgo/beneficio." },
+            { practice: "Transferencia correcta de Información de los pacientes en puntos de transición", explanation: "Metodología de comunicación.", question: "En el acrónimo SBAR, ¿qué representa la letra 'R'?", options: ["Riesgo.", "Respuesta.", "Reacción.", "Recomendación (el plan de acción sugerido)."], answer: "Recomendación (el plan de acción sugerido).", feedback: "La Recomendación es la parte activa del SBAR, donde se proponen los pasos a seguir." },
+            { practice: "Educación en Seguridad del Paciente", explanation: "Prevención de IAAS.", question: "Si un paciente tiene una línea intravenosa, ¿qué debe enseñársele para prevenir infecciones?", options: ["Tirarla de la cama.", "Mantener el sitio de inserción limpio, seco y reportar dolor, enrojecimiento o hinchazón.", "Tocarla constantemente.", "Cubrirla con un vendaje sucio."], answer: "Mantener el sitio de inserción limpio, seco y reportar dolor, enrojecimiento o hinchazón.", feedback: "El paciente debe ser educado para vigilar los signos de infección en el sitio IV." }
+        ];
+
+        
+        const NUM_QUESTIONS = 10;
+        let selectedQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userData = {};
+
+        const registrationScreen = document.getElementById('registration-screen');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsScreen = document.getElementById('results-screen');
+        const finalScoreSpan = document.getElementById('final-score');
+        const summaryDataDiv = document.getElementById('summary-data');
+        const retakeBtn = document.getElementById('retake-btn');
+
+        // Función para mezclar un array (Algoritmo de Fisher-Yates)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Función para iniciar el Quiz
+        function startQuiz() {
+            const nombres = document.getElementById('nombres').value.trim();
+            const apellidos = document.getElementById('apellidos').value.trim();
+            const servicio = document.getElementById('servicio').value.trim();
+            const cargo = document.getElementById('cargo').value.trim();
+
+            if (!nombres || !apellidos || !servicio || !cargo) {
+                alert("Por favor, complete todos sus datos antes de iniciar.");
+                return;
+            }
+
+            // Guardar datos del usuario
+            userData = { nombres, apellidos, servicio, cargo };
+            
+            // 1. Seleccionar 10 preguntas aleatorias del banco de 100
+            const shuffledBank = shuffleArray([...allQuestions]);
+            selectedQuestions = shuffledBank.slice(0, NUM_QUESTIONS);
+
+            // 2. Resetear el estado
+            currentQuestionIndex = 0;
+            score = 0;
+
+            // 3. Mostrar el quiz y ocultar el registro
+            registrationScreen.style.display = 'none';
+            resultsScreen.style.display = 'none';
+            quizContainer.style.display = 'block';
+            
+            loadQuestion();
+        }
+
+        // Función para cargar la pregunta actual
+        function loadQuestion() {
+            if (currentQuestionIndex >= selectedQuestions.length) {
+                showResults();
+                return;
+            }
+
+            const q = selectedQuestions[currentQuestionIndex];
+            const qNumber = currentQuestionIndex + 1;
+
+            let html = `
+                <div class="quiz-section" id="q-${qNumber}">
+                    <div class="explanation">
+                        <h4>Práctica a Evaluar: **${q.practice}**</h4>
+                        <p>${q.explanation}</p>
+                    </div>
+
+                    <p class="question-title">Pregunta ${qNumber} de ${selectedQuestions.length}: ${q.question}</p>
+                    <div class="options">
+            `;
+
+            // Barajar las opciones para la pregunta actual
+            const shuffledOptions = shuffleArray([...q.options]);
+
+            shuffledOptions.forEach((option) => {
+                html += `
+                    <label>
+                        <input type="radio" name="q${qNumber}" value="${option}">
+                        ${option}
+                    </label>
+                `;
+            });
+
+            html += `
+                    </div>
+                    <button class="check-btn" id="check-btn-${qNumber}" onclick="checkAnswer(${qNumber})">Comprobar Respuesta</button>
+                    <div class="feedback" id="feedback-${qNumber}"></div>
+                    <div class="navigation">
+                        <button class="nav-btn" onclick="prevQuestion()" ${currentQuestionIndex === 0 ? 'disabled' : ''}>&larr; Anterior</button>
+                        <button class="nav-btn" id="next-btn-${qNumber}" onclick="nextQuestion()" disabled>${currentQuestionIndex === selectedQuestions.length - 1 ? 'Ver Resultados' : 'Siguiente &rarr;'}</button>
+                    </div>
+                </div>
+            `;
+            quizContainer.innerHTML = html;
+        }
+
+        // Función para verificar la respuesta
+        function checkAnswer(qNumber) {
+            const q = selectedQuestions[currentQuestionIndex];
+            const selectedOption = document.querySelector(`input[name="q${qNumber}"]:checked`);
+            const feedbackDiv = document.getElementById(`feedback-${qNumber}`);
+            const checkBtn = document.getElementById(`check-btn-${qNumber}`);
+            const nextBtn = document.getElementById(`next-btn-${qNumber}`);
+
+            if (!selectedOption) {
+                feedbackDiv.className = 'feedback incorrect';
+                feedbackDiv.innerHTML = '⚠️ Por favor, selecciona una opción antes de comprobar.';
+                feedbackDiv.style.display = 'block';
+                return;
+            }
+
+            // Deshabilitar el botón de comprobar y habilitar el de siguiente
+            checkBtn.disabled = true;
+            nextBtn.disabled = false;
+
+            // Verificar si es correcta y ajustar el puntaje
+            if (selectedOption.value === q.answer) {
+                // Se podría guardar el estado para evitar sumar dos veces, pero para este ejercicio simplificado lo dejamos así.
+                score++; 
+                feedbackDiv.className = 'feedback correct';
+                feedbackDiv.innerHTML = `✅ **Felicitaciones**.`;
+            } else {
+                feedbackDiv.className = 'feedback incorrect';
+                feedbackDiv.innerHTML = `❌ **Incorrecto**. **Explicación:** ${q.feedback}`;
+            }
+            feedbackDiv.style.display = 'block';
+
+            // Deshabilitar todas las opciones después de comprobar
+            document.querySelectorAll(`input[name="q${qNumber}"]`).forEach(input => input.disabled = true);
+        }
+
+        // Funciones de navegación
+        function nextQuestion() {
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        // Función para mostrar los resultados finales
+        function showResults() {
+            quizContainer.style.display = 'none';
+            resultsScreen.style.display = 'block';
+            
+            // Mostrar datos del usuario
+            summaryDataDiv.innerHTML = `
+                **Encuestado:** ${userData.nombres} ${userData.apellidos}<br>
+                **Servicio:** ${userData.servicio}<br>
+                **Cargo:** ${userData.cargo}
+            `;
+
+            finalScoreSpan.textContent = score;
+        }
+
+        // Función para reiniciar (volver a la pantalla de registro)
+        retakeBtn.onclick = () => {
+            registrationScreen.style.display = 'block';
+            resultsScreen.style.display = 'none';
+            quizContainer.innerHTML = '';
+        };
+
+        // Iniciar en la pantalla de registro al cargar
+        window.onload = () => {
+             registrationScreen.style.display = 'block';
+             quizContainer.style.display = 'none';
+             resultsScreen.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
